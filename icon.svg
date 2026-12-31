@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#07090E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#1F2937" stroke-width="6"/>
+  <!-- Pull-up bar motif -->
+  <rect x="96" y="128" width="320" height="22" rx="11" fill="url(#accent)"/>
+  <rect x="136" y="146" width="16" height="44" rx="8" fill="#10B981" opacity="0.55"/>
+  <rect x="360" y="146" width="16" height="44" rx="8" fill="#10B981" opacity="0.55"/>
+  <!-- Bold 27 typography -->
+  <text x="256" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="184" letter-spacing="-8" fill="#F9FAFB">27</text>
+  <!-- Bottom discipline bar -->
+  <rect x="156" y="392" width="200" height="12" rx="6" fill="url(#accent)"/>
+</svg>
