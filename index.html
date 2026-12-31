@@ -387,6 +387,8 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .traffic-banner.vert .traffic-badge { background: var(--green); color: #03150E; }
     .traffic-banner.orange .traffic-badge { background: var(--orange); color: #1C1102; }
@@ -1298,9 +1300,9 @@
       if (a && !b) return { value: a.value, updatedAt: a.updatedAt };
       if (!a && b) return { value: b.value, updatedAt: b.updatedAt };
       if (!a && !b) return null;
-      return (a.updatedAt >= b.updatedAt)
-        ? { value: a.value, updatedAt: a.updatedAt }
-        : { value: b.value, updatedAt: b.updatedAt };
+      return (b.updatedAt >= a.updatedAt)
+        ? { value: b.value, updatedAt: b.updatedAt }
+        : { value: a.value, updatedAt: a.updatedAt };
     }
 
     function maxIso(...values) {
@@ -1319,21 +1321,18 @@
       // 1. schemaVersion
       const schemaVersion = Math.max(Number(local.schemaVersion) || 1, Number(remote.schemaVersion) || 1);
 
-      // 2. profile (LWW on profile.updatedAt with field-by-field fallback on defaults)
+      // 2. profile (LWW on profile.updatedAt with field-by-field fallback on defaults; remote wins on tie)
       const lp = (local.profile && typeof local.profile === 'object') ? local.profile : {};
       const rp = (remote.profile && typeof remote.profile === 'object') ? remote.profile : {};
       const lpTs = typeof lp.updatedAt === 'string' ? lp.updatedAt : '';
       const rpTs = typeof rp.updatedAt === 'string' ? rp.updatedAt : '';
-      const newerP = lpTs >= rpTs ? lp : rp;
-      const olderP = lpTs >= rpTs ? rp : lp;
+      const newerP = rpTs >= lpTs ? rp : lp;
       const profile = {};
       const profileKeys = Object.keys(DEFAULT_PROFILE);
       for (let i = 0; i < profileKeys.length; i++) {
         const k = profileKeys[i];
         if (newerP[k] !== undefined && newerP[k] !== null && newerP[k] !== '') {
           profile[k] = Array.isArray(newerP[k]) ? newerP[k].slice() : newerP[k];
-        } else if (olderP[k] !== undefined && olderP[k] !== null && olderP[k] !== '') {
-          profile[k] = Array.isArray(olderP[k]) ? olderP[k].slice() : olderP[k];
         } else {
           profile[k] = Array.isArray(DEFAULT_PROFILE[k]) ? DEFAULT_PROFILE[k].slice() : DEFAULT_PROFILE[k];
         }
@@ -1380,7 +1379,7 @@
           mergedDay.nutritionRules = nutMerged;
         }
 
-        mergedDay.updatedAt = maxIso(dayUpdatedAt, ld.updatedAt, rd.updatedAt);
+        mergedDay.updatedAt = dayUpdatedAt || maxIso(ld.updatedAt, rd.updatedAt);
         maxDayTs = maxIso(maxDayTs, mergedDay.updatedAt);
         days[dk] = mergedDay;
       }
@@ -1431,7 +1430,7 @@
         else if (lr && rr) {
           const lt = String(lr.updatedAt || '');
           const rt = String(rr.updatedAt || '');
-          chosen = lt >= rt ? Object.assign({}, lr) : Object.assign({}, rr);
+          chosen = rt >= lt ? Object.assign({}, rr) : Object.assign({}, lr);
         }
         if (chosen) {
           chosen.week = chosen.week || wk;
@@ -1571,7 +1570,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return mergeCoachData(parsed, defaultState());
+          return mergeCoachData(defaultState(), parsed);
         }
       } catch (e) {}
       return defaultState();
@@ -1784,8 +1783,8 @@
         const gist = await getRes.json();
         const remote = await readGistPayload(gist);
 
-        const merged = remote ? mergeCoachData(state, remote) : mergeCoachData(state, defaultState());
-        const remoteJson = remote ? JSON.stringify(mergeCoachData(remote, defaultState())) : '';
+        const merged = remote ? mergeCoachData(state, remote) : mergeCoachData(defaultState(), state);
+        const remoteJson = remote ? JSON.stringify(mergeCoachData(defaultState(), remote)) : '';
         const mergedJson = JSON.stringify(merged);
         const localJson = JSON.stringify(state);
 
