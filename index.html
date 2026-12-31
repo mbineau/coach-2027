@@ -1104,9 +1104,9 @@
 
     const NUTRITION_META = [
       { key: 'protein', label: 'Protéines OK', hint: '1 grosse portion/repas' },
-      { key: 'noJunk', label: '0 Nutella / grignotage', hint: 'Zéro 16h sucré' },
-      { key: 'noLiquidCal', label: '0 soda / bière sem.', hint: 'Eau, thé, ≤2 bières WE' },
-      { key: 'cleanBreakfast', label: 'Petit-déj propre', hint: 'Œufs/skyr ou café (0 cajou)' },
+      { key: 'noJunk', label: '0 Nutella / grignotage', hint: 'Arrêt net pain de mie + Nutella 16h' },
+      { key: 'noLiquidCal', label: '0 soda / bière / vin sem.', hint: 'Eau/thé sem. · vigilance bières & vin WE' },
+      { key: 'cleanBreakfast', label: 'Fromage blanc / 0 cajou', hint: 'Fromage blanc/skyr matin ou café noir' },
       { key: 'caffeineCutoff', label: 'Café ≤ 12h00', hint: '2–3 tasses max avant midi', full: true }
     ];
 
@@ -2391,13 +2391,13 @@
           <button type="button" class="toggle-row ${babyDuty ? 'on-orange' : ''}" data-action="toggle-field" data-field="babyDuty">
             <div>
               <div class="label-main">👶 Tour de garde bébé cette nuit</div>
-              <div class="label-sub">${babyDuty ? 'Nuit ON (garde active)' : 'Nuit OFF → bouchons d’oreilles obligatoires !'}</div>
+              <div class="label-sub">${babyDuty ? 'Nuit ON (garde active)' : 'Nuit OFF · bouchons OK ✓ (bloc profond protégé)'}</div>
             </div>
             <span class="switch"></span>
           </button>
 
           <div class="tip-strip">
-            <strong>Rappel anti-fatigue :</strong> bandelette nasale / spray nez · bouchons en nuit OFF · 0 écran au lit dès 21h30.
+            <strong>Rappel anti-fatigue :</strong> lumière 10 000 lux matin · bandelette nasale / spray nez · après le film → téléphone coupé + 10–15 min lecture ou audio calme.
           </div>
         </section>
 
@@ -2695,13 +2695,13 @@
           </button>
         </section>
 
-        <!-- Upgrade Matos Cheap (< 60 €) -->
+        <!-- Upgrade Matos & Cheat-Codes Maison -->
         <details class="accordion">
-          <summary><span>🛒 Upgrade Matos Malin (&lt; 60 € — 0 salle)</span><span class="muted">▾</span></summary>
+          <summary><span>🛒 Cheat-Codes Télétravail &amp; Matos Malin (0 salle)</span><span class="muted">▾</span></summary>
           <div class="acc-body">
-            <div class="bullet-item"><strong>1. Élastiques de résistance (~18 €)</strong> : 1 bande moyenne (15–25 kg) + 1 forte (25–35 kg). Débloque tractions assistées en volume, <em>face pulls</em> et tirages post-placo.</div>
-            <div class="bullet-item"><strong>2. Kettlebell 16 kg ou haltères réglables Leboncoin (~25–35 €)</strong> : goblets squats, RDL unilatéral, développé militaire, rowing bûcheron.</div>
-            <div class="bullet-item"><strong>3. Tapis sol ou Roue Abdos (~10 €)</strong> : confort McGill Big 3 + abdos en béton en 3 minutes.</div>
+            <div class="bullet-item"><strong>🏆 Cheat-Code #1 — Tapis de marche sous bureau (Walking Pad, ~80–160 €)</strong> : 8 000–10 000 pas pendant tes calls/télétravail, <strong>0 minute volée à ta fille</strong>, lombaires débloquées et −350 kcal/jour sans effort.</div>
+            <div class="bullet-item"><strong>☀️ Cheat-Code #2 — Lampe luminothérapie 10 000 lux (~35–45 €)</strong> : 20–30 min le matin sur le bureau = ton substitut d’hiver à la cure de soleil d’Égypte (énergie, humeur, mélatonine calée le soir).</div>
+            <div class="bullet-item"><strong>💪 Upgrade muscu &lt; 60 €</strong> : lot de 2 élastiques (~18 € : tractions assistées + face pulls post-placo), kettlebell 16 kg ou haltères réglables Leboncoin (~25–35 €), tapis/roue abdos (~10 €).</div>
           </div>
         </details>
 
@@ -2709,9 +2709,10 @@
         <details class="accordion">
           <summary><span>😴 Protocole Sommeil Spécial Chantier &amp; Bébé</span><span class="muted">▾</span></summary>
           <div class="acc-body">
-            <div class="bullet-item"><strong>Bouchons d’oreilles (nuits OFF)</strong> : vous alternez 1 nuit/2 — protège vraiment ta nuit OFF pour un bloc continu de 5–6 h de sommeil profond.</div>
+            <div class="bullet-item"><strong>Bouchons d’oreilles nuits OFF (déjà acquis ✓)</strong> : continue à verrouiller ta nuit OFF sur 5–6 h d’un bloc continu.</div>
+            <div class="bullet-item"><strong>Lumière matin (effet Égypte)</strong> : 20 min de <strong>lampe 10 000 lux</strong> au bureau dès le début de journée (ou 10–15 min dehors à 12h15) pour recaler ton horloge biologique en plein hiver.</div>
             <div class="bullet-item"><strong>Nez bouché / ronflements</strong> : lavage sérum phy + <strong>bandelettes nasales</strong> 14 jours de test (respiration nasale = fin du réveil pâteux).</div>
-            <div class="bullet-item"><strong>Pas de salon (Phase 2)</strong> : film au lit OK à 20h, mais <strong>extinction écran ferme à 21h30</strong> + Night Shift max + téléphone hors portée + 10 pages livre/liseuse.</div>
+            <div class="bullet-item"><strong>Soir sans salon (Phase 2)</strong> : film au lit OK avec ta compagne, puis <strong>téléphone coupé dès la fin du film</strong> → 10–15 min de <strong>lecture ou audio calme</strong> pour basculer en sommeil profond.</div>
             <div class="bullet-item"><strong>Règle caféine &amp; chantier</strong> : 2–3 cafés max <strong>avant 12h00</strong> · couvre-feu devis/tutos chantier à <strong>20h30</strong> + brain dump 3 lignes sur papier.</div>
           </div>
         </details>
