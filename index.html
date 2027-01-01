@@ -1112,7 +1112,7 @@
 
     const DEFAULT_PROFILE = {
       name: 'Maxime',
-      startDate: '2027-01-02',
+      startDate: '2027-01-03',
       heightCm: 180,
       startWeightKg: 80.0,
       targetWeightKg: 74.0,
@@ -3455,7 +3455,7 @@
         e.preventDefault();
         const ts = nowIsoUtc();
         state.profile.name = form.name.value.trim() || 'Maxime';
-        state.profile.startDate = form.startDate.value || '2027-01-02';
+        state.profile.startDate = form.startDate.value || '2027-01-03';
         state.profile.startWeightKg = Number(form.startWeightKg.value) || 80.0;
         state.profile.targetWeightKg = Number(form.targetWeightKg.value) || 74.0;
         state.profile.focusProject = form.focusProject.value.trim() || DEFAULT_PROFILE.focusProject;
