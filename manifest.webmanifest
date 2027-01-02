@@ -1,7 +1,7 @@
 {
-  "name": "Coach 2027 — Cap & Discipline",
+  "name": "Coach 2027",
   "short_name": "Coach 2027",
-  "description": "Tracking quotidien 45s, programme maison barre de traction, 5 règles nutrition et synchro Telegram GemiBot.",
+  "description": "Cockpit quotidien 45s, séances maison guidées (Barre / Anneaux / Haltères), outils anti-fatigue 14h, compléments zéro whey, progrès 90j et synchro Telegram GemiBot.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +9,7 @@
   "background_color": "#0B0D12",
   "theme_color": "#0B0D12",
   "lang": "fr",
+  "categories": ["health", "fitness", "productivity"],
   "icons": [
     {
       "src": "./icon-192.png",

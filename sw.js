@@ -1,12 +1,18 @@
-const CACHE_NAME = 'coach-2027-cache-v1';
+const CACHE_NAME = 'coach-2027-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './styles.css',
+  './js/store.js',
+  './js/workouts.js',
+  './js/tools.js',
+  './js/analytics.js',
+  './js/app.js',
   './manifest.webmanifest',
   './icon.svg',
-  './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -52,18 +58,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Ressources statiques locales : cache-first avec rafraîchissement cache
+  // Ressources statiques locales : stale-while-revalidate / cache-first avec rafraîchissement
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((res) => {
+        const netFetch = fetch(req).then((res) => {
           if (res && res.ok) {
             const clone = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           }
           return res;
-        });
+        }).catch(() => cached);
+        return cached || netFetch;
       })
     );
   }
